@@ -75,13 +75,13 @@ class NfVerifyBugs {
             if (!run.exists()) {
                 return
             }
-            def m = run.text =~ /(?m)^### name: '(.+)'$/
+            def m = run.text =~ /(?m)^### name: ['"](.+)['"]$/
             if (!m.find() || !(m.group(1) =~ regex)) {
                 return
             }
             def metaFile = new File(d, '.nf_verify_meta.json')
             def recorded = metaFile.exists() ? new JsonSlurper().parse(metaFile) : [:]
-            def staged = (run.text =~ /(?m)^\s*ln -s \S+ (\S+)$/).collect { it[1] }
+            def staged = (run.text =~ /(?m)^\s*ln -s\S* \S+ (\S+)$/).collect { it[1] }
             found << [
                 name    : m.group(1),
                 meta    : recorded.meta,
